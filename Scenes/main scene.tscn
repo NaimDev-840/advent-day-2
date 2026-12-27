@@ -1,0 +1,97 @@
+[gd_scene format=4 uid="uid://bb1omgj5xwgxh"]
+
+[ext_resource type="Script" uid="uid://8fob66v75pex" path="res://Scripts/main_scene.gd" id="1_kgj8u"]
+[ext_resource type="PackedScene" uid="uid://dgmvgxs4mkxqg" path="res://Scenes/player.tscn" id="1_ox3x0"]
+[ext_resource type="Texture2D" uid="uid://dan6f5f8bku6q" path="res://Assets/pixil-frame-2.png" id="3_5oqxy"]
+[ext_resource type="Texture2D" uid="uid://c01r2pwbemrmi" path="res://Assets/pixil-frame-1.png" id="3_kgj8u"]
+[ext_resource type="Texture2D" uid="uid://dor4a17g2iyfc" path="res://Assets/pixil-frame-5.png" id="5_oxl4w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cvnsp"]
+texture = ExtResource("3_kgj8u")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kgj8u"]
+texture = ExtResource("3_5oqxy")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jcm7j"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_cvnsp")
+sources/2 = SubResource("TileSetAtlasSource_kgj8u")
+
+[sub_resource type="Gradient" id="Gradient_x2jng"]
+offsets = PackedFloat32Array(0, 0.1, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wkiw1"]
+gradient = SubResource("Gradient_x2jng")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2vyqk"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(700, 10, 1)
+gravity = Vector3(25, 90, 0)
+scale_min = 0.39999998
+color_ramp = SubResource("GradientTexture1D_wkiw1")
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxl4w"]
+size = Vector2(3000, 64)
+
+[node name="Main" type="Node" unique_id=937571667]
+script = ExtResource("1_kgj8u")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=568704456]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1422979725]
+tile_map_data = PackedByteArray("AADo/wkAAQAAAAAAAADp/wkAAQAAAAAAAADq/wkAAQAAAAAAAADr/wkAAQAAAAAAAADs/wkAAQAAAAAAAADt/wkAAQAAAAAAAADu/wkAAQAAAAAAAADv/wkAAQAAAAAAAADw/wkAAQAAAAAAAADx/wkAAQAAAAAAAADy/wkAAQAAAAAAAADz/wkAAQAAAAAAAAD0/wkAAQAAAAAAAAD1/wkAAQAAAAAAAAD2/wkAAQAAAAAAAAD3/wkAAQAAAAAAAAD4/wkAAQAAAAAAAAD5/wkAAQAAAAAAAAD6/wkAAQAAAAAAAAD7/wkAAQAAAAAAAAD8/wkAAQAAAAAAAAD9/wkAAQAAAAAAAAD+/wkAAQAAAAAAAAD//wkAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAASAAkAAQAAAAAAAAATAAkAAQAAAAAAAAAUAAkAAQAAAAAAAAAVAAkAAQAAAAAAAAAWAAkAAQAAAAAAAAAXAAkAAQAAAAAAAAAXAAAAAgAAAAAAAAAWAAAAAgAAAAAAAAAVAAAAAgAAAAAAAAAUAAAAAgAAAAAAAAATAAAAAgAAAAAAAAASAAAAAgAAAAAAAAARAAAAAgAAAAAAAAAQAAAAAgAAAAAAAAAPAAAAAgAAAAAAAAAOAAAAAgAAAAAAAAANAAAAAgAAAAAAAAAMAAAAAgAAAAAAAAALAAAAAgAAAAAAAAAKAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAIAAAAAgAAAAAAAAAHAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAADAAAAAgAAAAAAAAACAAAAAgAAAAAAAAABAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAD//wAAAgAAAAAAAAD+/wAAAgAAAAAAAAD9/wAAAgAAAAAAAAD8/wAAAgAAAAAAAAD7/wAAAgAAAAAAAAD6/wAAAgAAAAAAAAD5/wAAAgAAAAAAAAD4/wAAAgAAAAAAAAD3/wAAAgAAAAAAAAD2/wAAAgAAAAAAAAD1/wAAAgAAAAAAAAD0/wAAAgAAAAAAAADz/wAAAgAAAAAAAADy/wAAAgAAAAAAAADx/wAAAgAAAAAAAADw/wAAAgAAAAAAAADv/wAAAgAAAAAAAADu/wAAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_jcm7j")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Parallax2D" unique_id=563110285]
+amount = 500
+texture = ExtResource("5_oxl4w")
+lifetime = 60.0
+preprocess = 30.0
+visibility_rect = Rect2(-275, 0, 1152, 640)
+process_material = SubResource("ParticleProcessMaterial_2vyqk")
+
+[node name="Player" parent="." unique_id=1653887770 instance=ExtResource("1_ox3x0")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=390336175]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=1222792614]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_oxl4w")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1392662002]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_oxl4w")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=89621836]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=477950969]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=879544460]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Press Space to jump !"
+horizontal_alignment = 1
+vertical_alignment = 1
